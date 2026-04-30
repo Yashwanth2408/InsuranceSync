@@ -4,7 +4,7 @@ A B2B insurance-claims platform that ingests unstructured claim documents, runs 
 
 ---
 
-## Highlights
+## Highlights ✨
 
 - **Schema-locked extraction.** Every field flows through a Zod-validated schema. The model cannot invent fields the schema does not define. Validation failures and any field with confidence below 0.75 are flagged and held for review — never silently committed.
 - **Dual extraction engines.** Deterministic regex/heuristic engine ships by default (no API key required). When `GROQ_API_KEY` is set, a Groq adapter is used and falls back to heuristics on any error.
@@ -16,7 +16,7 @@ A B2B insurance-claims platform that ingests unstructured claim documents, runs 
 
 ---
 
-## Tech Stack
+## Tech Stack 🧰
 
 - **Frontend:** React 18, Vite, Tailwind CSS, shadcn/ui, wouter (hash router), TanStack Query
 - **Backend:** Express, TypeScript, Drizzle ORM
@@ -27,7 +27,7 @@ A B2B insurance-claims platform that ingests unstructured claim documents, runs 
 
 ---
 
-## Quick Start
+## Quick Start ⚡
 
 > **Prerequisites:** Node.js 20+ (works on 18+ but 20 LTS is recommended) and npm 10+.
 
@@ -110,9 +110,47 @@ $env:NODE_ENV="production"; node dist/index.cjs
 
 ---
 
-## Optional: Connect a real LLM
+## Screenshots 🖼️
 
-The heuristic engine works offline and ships green out of the box. To activate the Groq schema-locked adapter:
+**Dashboard overview**
+
+![Dashboard](screenshots/DASHBOARD.png)
+
+**Dashboard (lower section)**
+
+![Dashboard bottom](screenshots/DASHBOARD-BOTTOM.png)
+
+**Claims list**
+
+![Claims list](screenshots/CLAIMSPAGE.png)
+
+**Review queue**
+
+![Review queue](screenshots/REVIEW-QUEUE.png)
+
+**Settings (Groq enabled)**
+
+![Settings](screenshots/SETTINGS.png)
+
+**New claim intake**
+
+![New claim](screenshots/NEWCLAIM.png)
+
+---
+
+## Groq LLM Setup 🔑
+
+The heuristic engine works offline and ships green out of the box. You can enable Groq two ways:
+
+### Option 1: Configure in the UI (recommended)
+
+1. Open **Settings → Configure Groq LLM Extraction**.
+2. Paste your Groq API key.
+3. Click **Enable Groq LLM**.
+
+The backend validates the key and enables the adapter instantly.
+
+### Option 2: Environment variables
 
 ```bash
 # Linux / macOS
